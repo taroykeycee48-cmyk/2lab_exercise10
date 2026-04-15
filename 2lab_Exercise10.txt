@@ -1,0 +1,59 @@
+class shoppingCart:
+   
+    def __init__(self):
+        self.items = []
+   
+    def addItem(self, itemName, itemQuantity, itemPrice):
+        self.items.append({"name" : itemName, "quantity" : itemQuantity, "price" : itemPrice})
+        print("\n", itemName, "has been added to your cart.")
+   
+    def removeItem(self):
+        userRemove = input("Remove item: ")
+        found = False
+        new_items = []
+        for item in self.items:
+            if item['name'] == userRemove:
+                found = True
+                print(userRemove, "has been removed from your cart.")
+            else:
+                new_items.append(item)
+        self.items = new_items
+       
+        if not found:
+            print("Item not found")
+   
+    def viewCart(self):
+        print("Shopping Cart: ", self.items)
+   
+    def itemCheckout(self):
+        totalAmount = sum(item["quantity"] * item["price"] for item in self.items)
+        print("Item/s: ", self.items)
+        print("Total: P", totalAmount)
+   
+
+def main():
+    cart = shoppingCart()
+
+    print("\nMenu:", "\n1. Add items", "\n2. Remove items", "\n3. View cart", "\n4. Checkout")
+
+    while True:
+
+        userOperation = input("\nChoose operation: ")
+
+        if userOperation == "1":
+            itemName = input("Name: ")
+            itemQuantity = int(input("Quantity: "))
+            itemPrice = float(input("Price: "))
+            cart.addItem(itemName, itemQuantity, itemPrice)
+        elif userOperation == "2":
+            cart.removeItem()
+        elif userOperation == "3":
+            cart.viewCart()
+        elif userOperation == "4":
+            cart.itemCheckout()
+        else:
+            print("Operation not found. Try again.")
+            print("\nMenu:", "\n1. Add items", "\n2. Remove items", "\n3. View cart", "\n4. Checkout")
+            continue
+
+main()
